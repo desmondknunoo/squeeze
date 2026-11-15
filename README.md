@@ -53,3 +53,26 @@ and drag Squeeze to Applications.
 ```
 
 Workflow: all work happens on `develop`; `main` is protected and only receives merges via pull request (`gh pr create --base main --head develop`).
+
+## Rust (macOS, Windows and Linux)
+
+`rust/` is a cross-platform port of the SwiftUI app, built with egui. It keeps the same four presets, ffmpeg argument list, HDR tonemapping, audio passthrough, output-size estimates and cancel guarantees. Hardware encoders are detected from `ffmpeg -encoders` (VideoToolbox on macOS, NVENC/QSV/AMF on Windows and Linux) and fall back to software x264.
+
+```sh
+cd rust
+cargo run --release     # needs ffmpeg and ffprobe on PATH (or beside the binary)
+cargo test              # helper tests + a real ffmpeg round-trip
+```
+
+Packaging is wired for all three platforms:
+
+```sh
+cd rust
+./dist.sh macos         # dist/Squeeze-<version>-rust-macos-<arch>.zip (Squeeze.app)
+./dist.sh deb           # Linux only, needs cargo-deb
+./dist.sh windows       # Windows, or cargo-zigbuild to cross-compile the .exe
+```
+
+`.github/workflows/rust-release.yml` builds the `.app.zip`, `.exe.zip` and `.deb` on native runners for a `v*` tag and attaches them to a GitHub release.
+
+Requirements: Rust 1.95+ and ffmpeg from Homebrew, apt, winget or anywhere on `PATH`. Bundled ffmpeg binaries placed next to the executable are used first.

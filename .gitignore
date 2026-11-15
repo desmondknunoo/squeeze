@@ -13,3 +13,6 @@ DerivedData/
 
 # Design mockups (kept locally)
 ui/
+
+# Rust
+rust/target/

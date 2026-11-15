@@ -1,0 +1,52 @@
+[package]
+name = "squeeze"
+version = "1.0.0"
+edition = "2021"
+rust-version = "1.95"
+authors = ["Desmond Knunoo"]
+description = "Fast, local video compression with ffmpeg — no uploads, no accounts"
+repository = "https://github.com/desmondknunoo/squeeze"
+readme = "../README.md"
+keywords = ["video", "compression", "ffmpeg", "gui"]
+categories = ["multimedia::video", "gui"]
+publish = false
+
+[[bin]]
+name = "squeeze"
+path = "src/main.rs"
+
+[dependencies]
+directories = "6"
+eframe = "0.37"
+rfd = "0.18"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
+
+# --- Linux (.deb) packaging: `cargo install cargo-deb && cargo deb` -------------
+[package.metadata.deb]
+maintainer = "Desmond Knunoo <desmondknunoo@users.noreply.github.com>"
+copyright = "2026, Desmond Knunoo"
+section = "video"
+priority = "optional"
+depends = "$auto, ffmpeg"
+extended-description = """Squeeze compresses videos locally with ffmpeg. Drop in a file, choose a preset and get a smaller MP4. Nothing is uploaded."""
+assets = [
+  ["target/release/squeeze", "usr/bin/", "755"],
+  ["packaging/squeeze.desktop", "usr/share/applications/", "644"],
+  ["packaging/squeeze.png", "usr/share/icons/hicolor/128x128/apps/squeeze.png", "644"],
+]
+
+# --- macOS .app bundle: `cargo install cargo-bundle && cargo bundle --release` --
+[package.metadata.bundle]
+name = "Squeeze"
+identifier = "com.desmondk.squeeze"
+icon = ["packaging/squeeze.png"]
+version = "1.0.0"
+short_description = "Fast, local video compression"
+osx_minimum_system_version = "11.0"

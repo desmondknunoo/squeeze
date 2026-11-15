@@ -1,8 +1,10 @@
 # Squeeze — To do
 
-_Last updated: 2026-10-27_
+_Last updated: 2026-11-15_
 
 Local video compressor for macOS on Apple Silicon: drop in a video, pick a preset, get a smaller MP4 via ffmpeg with hardware encoding. SwiftUI app built with `swiftc` scripts (no Xcode project); 1.0 committed on 2026-09-27, with the rename to Squeeze, Settings and a redesigned interface still uncommitted.
+
+A cross-platform Rust port now lives in `rust/` (see the Rust section in `README.md`).
 
 ## Done
 - Hardware H.264/HEVC encoding (`videotoolbox`) with a software x264 fallback, driven by ffmpeg/ffprobe
@@ -12,8 +14,13 @@ Local video compressor for macOS on Apple Silicon: drop in a video, pick a prese
 - Simple and Advanced interface modes; Settings window (General, Appearance with theme colour, Behavior)
 - App icon and logo; `build.sh` builds an ad-hoc signed `Squeeze.app`, `dist.sh` builds a versioned DMG, ZIP and SHA-256 checksums
 - README with requirements, install, usage and development workflow
+- Cross-platform Rust port in `rust/` (egui): same presets, ffmpeg arguments, HDR tonemap, audio passthrough, estimates and cancel behaviour; 8 tests including a real ffmpeg round-trip
+- Rust packaging wired but not built: `rust/dist.sh` (macOS .app zip, `.deb`, `.exe`) and `.github/workflows/rust-release.yml` for native CI builds
 
 ## To do
+- [ ] Build the Rust `.exe` and `.deb` in CI and attach them to a release
+- [ ] Give the Rust UI a visual pass against the SwiftUI design mockups
+- [ ] Code-sign and notarize the Rust macOS bundle (currently ad-hoc signed)
 - [x] Review and commit the Squeeze rename, Settings, redesigned UI, icon, README and `dist.sh` on `develop` (2026-10-27)
 - [x] Keep `ui/` (15 MB of mockup PNGs) out of git: added to `.gitignore`, README pointer removed
 - [x] Refuse an output filename that resolves to the original video. ffmpeg refused to overwrite its input and the failure path then deleted the output path, which was the original (`isSameFile` in `ContentView.swift`)
@@ -27,10 +34,11 @@ Local video compressor for macOS on Apple Silicon: drop in a video, pick a prese
 - [ ] Publish a GitHub release with `Squeeze-1.0-macOS-arm64.dmg`; the README links to Releases but none exists
 - [ ] Open a pull request from `develop` to `main` once committed (README workflow: `main` only receives merges via PR)
 - [ ] Sign with a Developer ID and notarize so first launch does not need right-click → Open (currently ad-hoc signed)
-- [ ] Add tests; there are none (e.g. preset settings, size estimate and output-path logic in `ContentView.swift`)
+- [ ] Add tests for the SwiftUI app; the Rust port has engine tests, the Swift app has none (e.g. preset settings, size estimate and output-path logic in `ContentView.swift`)
 - [ ] Split `ContentView.swift` (about 80 KB) into smaller files
 
 ## Notes
 - `ui/` holds the design mockups locally and is git-ignored.
 - `develop` is ahead of `main` (https://github.com/desmondknunoo/squeeze); open the PR to merge.
 - Requires macOS 13+, arm64, and ffmpeg from Homebrew. Built artefacts are in `dist/` (git-ignored). Bundle id `com.desmondk.squeeze`, version 1.0 (1).
+- The Rust port needs Rust 1.95+; `rust/dist.sh` and `.github/workflows/rust-release.yml` produce the macOS `.app.zip`, Windows `.exe.zip` and Linux `.deb`.

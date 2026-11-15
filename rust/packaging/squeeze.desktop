@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Squeeze
+GenericName=Video Compressor
+Comment=Fast, local video compression — nothing is uploaded
+Exec=squeeze %F
+Icon=squeeze
+Terminal=false
+Categories=AudioVideo;Video;Utility;
+MimeType=video/mp4;video/quicktime;video/x-matroska;video/webm;video/x-msvideo;video/mp2t;
+Keywords=video;compress;ffmpeg;shrink;
+StartupWMClass=squeeze
