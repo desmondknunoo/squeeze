@@ -1,6 +1,6 @@
 # Squeeze — To do
 
-_Last updated: 2026-11-15_
+_Last updated: 2026-11-28_
 
 Local video compressor for macOS on Apple Silicon: drop in a video, pick a preset, get a smaller MP4 via ffmpeg with hardware encoding. SwiftUI app built with `swiftc` scripts (no Xcode project); 1.0 committed on 2026-09-27, with the rename to Squeeze, Settings and a redesigned interface still uncommitted.
 
@@ -19,7 +19,7 @@ A cross-platform Rust port now lives in `rust/` (see the Rust section in `README
 
 ## To do
 - [ ] Build the Rust `.exe` and `.deb` in CI and attach them to a release
-- [ ] Give the Rust UI a visual pass against the SwiftUI design mockups
+- [x] Give the Rust UI a visual pass against the SwiftUI design mockups (2026-11-28): new `theme.rs` token/widget layer; drop zone, thumbnail file card, four preset cards, More options, save row, warning/success/error cards and trust footer; sidebar Settings window; accent-aware in all five colours and light/dark
 - [ ] Code-sign and notarize the Rust macOS bundle (currently ad-hoc signed)
 - [x] Review and commit the Squeeze rename, Settings, redesigned UI, icon, README and `dist.sh` on `develop` (2026-10-27)
 - [x] Keep `ui/` (15 MB of mockup PNGs) out of git: added to `.gitignore`, README pointer removed

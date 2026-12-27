@@ -958,6 +958,18 @@ pub fn reveal(path: &Path) {
     }
 }
 
+/// Opens a file in the platform's default player (thumbnail "Play" button).
+pub fn open_file(path: &Path) {
+    #[cfg(target_os = "macos")]
+    let _ = Command::new("open").arg(path).spawn();
+    #[cfg(target_os = "windows")]
+    let _ = Command::new("cmd")
+        .args(["/C", "start", "", &path.to_string_lossy()])
+        .spawn();
+    #[cfg(target_os = "linux")]
+    let _ = Command::new("xdg-open").arg(path).spawn();
+}
+
 /// Opens the folder containing the given file.
 pub fn open_folder(path: &Path) {
     let target = path.parent().unwrap_or(path);

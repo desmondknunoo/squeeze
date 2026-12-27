@@ -28,6 +28,36 @@ impl Preset {
         }
     }
 
+    /// Short name on the preset card ("Maximum" rather than the long title).
+    pub fn short_name(self) -> &'static str {
+        match self {
+            Preset::HighQuality => "High Quality",
+            Preset::Balanced => "Balanced",
+            Preset::Maximum => "Maximum",
+            Preset::Web => "Web",
+        }
+    }
+
+    /// Glyph shown in the preset icon chip (SF Symbols star/scalemass/bolt/globe).
+    pub fn icon(self) -> &'static str {
+        match self {
+            Preset::HighQuality => "★",
+            Preset::Balanced => "⚖",
+            Preset::Maximum => "⚡",
+            Preset::Web => "🌐",
+        }
+    }
+
+    /// One-line quality note shown under the primary button.
+    pub fn footer_note(self) -> &'static str {
+        match self {
+            Preset::HighQuality => "Best quality. Larger files, ideal for archiving.",
+            Preset::Balanced => "Visually lossless for most sharing.",
+            Preset::Maximum => "Smallest files. Best for drafts and previews.",
+            Preset::Web => "Tuned for fast streaming and social uploads.",
+        }
+    }
+
     pub fn blurb(self) -> &'static str {
         match self {
             Preset::HighQuality => "Minimal compression. Great for archiving.",
@@ -115,6 +145,15 @@ impl Encoder {
             Encoder::HardwareH264 => "Fastest, plays everywhere",
             Encoder::HardwareHEVC => "Smaller files, fast",
             Encoder::SoftwareX264 => "Best quality, slow",
+        }
+    }
+
+    /// Short name used by the encoder pills.
+    pub fn short_name(self) -> &'static str {
+        match self {
+            Encoder::HardwareH264 => "H.264",
+            Encoder::HardwareHEVC => "HEVC",
+            Encoder::SoftwareX264 => "x264",
         }
     }
 
