@@ -9,3 +9,10 @@ dist/
 *.xcuserdata/
 *.xcworkspace/xcuserdata/
 DerivedData/
+.claude/
+
+# Design mockups (kept locally)
+ui/
+
+# Rust
+rust/target/
